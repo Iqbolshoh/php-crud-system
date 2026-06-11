@@ -1,71 +1,75 @@
-<a href="./">Bosh sahifa</a>
+<a href="./">Home</a>
 
 <?php if (isset($_GET['success']) && $_GET['success'] == 1) : ?>
-    <p style='color: green'> Talaba muvaffaqiyatli saqlandi! </p>
+    <p style='color: green'> Student saved successfully! </p>
     <a href="./add.php">
-        <button>Yangi talaba qo'shish</button>
+        <button>Add new student</button>
     </a>
 <?php else : ?>
     <form action="" method="post">
-        <input type="text" name="ism" placeholder="Ism">
-        <input type="text" name="familya" placeholder="Familya">
-        <input type="text" name="yosh" placeholder="Yosh">
-        <select name="yunalish">
-            <option value="" disabled selected>--Tanlang--</option>
-            <option value="AT">Axborot texnologiyalari</option>
-            <option value="DI">Dasturiy injiniring</option>
-            <option value="AI">Sun'iy intellekt</option>
+        <input type="text" name="first_name" placeholder="First Name">
+        <input type="text" name="last_name" placeholder="Last Name">
+        <input type="text" name="age" placeholder="Age">
+        <select name="major">
+            <option value="" disabled selected>--Select--</option>
+            <option value="IT">Information Technology</option>
+            <option value="SE">Software Engineering</option>
+            <option value="AI">Artificial Intelligence</option>
         </select>
-        <button type="submit">Qo'shish</button>
+        <button type="submit">Add</button>
     </form>
 <?php endif;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    if (empty($_POST['ism'])) {
-        echo "<p style='color: red'> Ism maydonini kiriting! </p>";
+    // Validate inputs
+    if (empty($_POST['first_name'])) {
+        echo "<p style='color: red'> Please enter a first name! </p>";
         exit;
     }
 
-    if (empty($_POST['familya'])) {
-        echo "<p style='color: red'> Familya maydonini kiriting! </p>";
+    if (empty($_POST['last_name'])) {
+        echo "<p style='color: red'> Please enter a last name! </p>";
         exit;
     }
 
-    if (empty($_POST['yosh'])) {
-        echo "<p style='color: red'> Yosh maydonini kiriting! </p>";
+    if (empty($_POST['age'])) {
+        echo "<p style='color: red'> Please enter an age! </p>";
         exit;
     }
 
-    if (empty($_POST['yunalish'])) {
-        echo "<p style='color: red'> Yunalish maydonini kiriting! </p>";
+    if (empty($_POST['major'])) {
+        echo "<p style='color: red'> Please select a major! </p>";
         exit;
     }
 
-    $ism = $_POST['ism'];
-    $familya = $_POST['familya'];
-    $yosh = $_POST['yosh'];
-    $yunalish = $_POST['yunalish'];
+    $first_name = $_POST['first_name'];
+    $last_name  = $_POST['last_name'];
+    $age        = $_POST['age'];
+    $major      = $_POST['major'];
 
+    // Load existing students
     if (file_exists('student.json')) {
-        $barcha_talabalar = json_decode(file_get_contents('student.json'), true) ?? [];
+        $all_students = json_decode(file_get_contents('student.json'), true) ?? [];
     } else {
-        $barcha_talabalar = [];
+        $all_students = [];
     }
 
-    $barcha_talabalar[] = [
-        'id' => uniqid(),
-        'ism' => $ism,
-        'familya' => $familya,
-        'yosh' => $yosh,
-        'yunalish' => $yunalish,
+    // Append new student
+    $all_students[] = [
+        'id'         => uniqid(),
+        'first_name' => $first_name,
+        'last_name'  => $last_name,
+        'age'        => $age,
+        'major'      => $major,
     ];
 
-    if (file_put_contents('student.json', json_encode($barcha_talabalar))) {
+    // Save to JSON
+    if (file_put_contents('student.json', json_encode($all_students))) {
         header("Location: ./add.php?success=1");
         exit;
     } else {
-        echo "<p style='color: red'> Talabani saqlashda xatolik! </p>";
+        echo "<p style='color: red'> Error saving student! </p>";
         exit;
     }
 }

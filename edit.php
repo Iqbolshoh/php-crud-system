@@ -1,95 +1,101 @@
-<a href="./">Bosh sahifa</a>
+<a href="./">Home</a>
 
 <?php
 
-$talaba_id = $_GET['id'] ?? null;
+$student_id = $_GET['id'] ?? null;
 
+// Load existing students
 if (file_exists('student.json')) {
-    $barcha_talabalar = json_decode(file_get_contents('student.json'), true) ?? [];
+    $all_students = json_decode(file_get_contents('student.json'), true) ?? [];
 } else {
-    $barcha_talabalar = [];
+    $all_students = [];
 }
 
-$hozirgiTalaba = null;
+$current_student = null;
+$student_index   = null;
 
-foreach ($barcha_talabalar as $i => $talaba) {
-    if ($talaba_id == $talaba['id']) {
-        $hozirgiTalaba = $talaba;
-        $talaba_index = $i;
+// Find the specific student
+foreach ($all_students as $i => $student) {
+    if ($student_id == $student['id']) {
+        $current_student = $student;
+        $student_index   = $i;
         break;
     }
 }
 
-if ($hozirgiTalaba) : ?>
+if ($current_student) : ?>
 
     <form action="" method="post">
-        <input type="text" name="ism" placeholder="Ism" value="<?= $hozirgiTalaba['ism'] ?>">
-        <input type="text" name="familya" placeholder="Familya" value="<?= $hozirgiTalaba['familya'] ?>">
-        <input type="text" name="yosh" placeholder="Yosh" value="<?= $hozirgiTalaba['yosh'] ?>">
-        <select name="yunalish">
-            <option value="" disabled>--Tanlang--</option>
+        <input type="text" name="first_name" placeholder="First Name" value="<?= $current_student['first_name'] ?>">
+        <input type="text" name="last_name" placeholder="Last Name" value="<?= $current_student['last_name'] ?>">
+        <input type="text" name="age" placeholder="Age" value="<?= $current_student['age'] ?>">
+        <select name="major">
+            <option value="" disabled>--Select--</option>
 
-            <option value="AT"
-                <?= $hozirgiTalaba['yunalish'] == 'AT' ? 'selected' : '' ?>>
-                Axborot texnologiyalari
+            <option value="IT"
+                <?= $current_student['major'] == 'IT' ? 'selected' : '' ?>>
+                Information Technology
             </option>
 
-            <option value="DI"
-                <?= $hozirgiTalaba['yunalish'] == 'DI' ? 'selected' : '' ?>>
-                Dasturiy injiniring
+            <option value="SE"
+                <?= $current_student['major'] == 'SE' ? 'selected' : '' ?>>
+                Software Engineering
             </option>
 
             <option value="AI"
-                <?= $hozirgiTalaba['yunalish'] == 'AI' ? 'selected' : '' ?>>
-                Sun'iy intellekt
+                <?= $current_student['major'] == 'AI' ? 'selected' : '' ?>>
+                Artificial Intelligence
             </option>
         </select>
-        <button type="submit">Tahrirlash</button>
+        <button type="submit">Edit</button>
     </form>
 
 <?php else : ?>
-    <p style='color: red'> Bunaqa talaba mavjud emas! </p>
+    <p style='color: red'> Such student does not exist! </p>
 <?php endif ?>
 
 <?php
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    if (empty($_POST['ism'])) {
-        echo "<p style='color: red'> Ism maydonini kiriting! </p>";
+    // Validate inputs
+    if (empty($_POST['first_name'])) {
+        echo "<p style='color: red'> Please enter a first name! </p>";
         exit;
     }
 
-    if (empty($_POST['familya'])) {
-        echo "<p style='color: red'> Familya maydonini kiriting! </p>";
+    if (empty($_POST['last_name'])) {
+        echo "<p style='color: red'> Please enter a last name! </p>";
         exit;
     }
 
-    if (empty($_POST['yosh'])) {
-        echo "<p style='color: red'> Yosh maydonini kiriting! </p>";
+    if (empty($_POST['age'])) {
+        echo "<p style='color: red'> Please enter an age! </p>";
         exit;
     }
 
-    if (empty($_POST['yunalish'])) {
-        echo "<p style='color: red'> Yunalish maydonini kiriting! </p>";
+    if (empty($_POST['major'])) {
+        echo "<p style='color: red'> Please select a major! </p>";
         exit;
     }
 
-    $ism = $_POST['ism'];
-    $familya = $_POST['familya'];
-    $yosh = $_POST['yosh'];
-    $yunalish = $_POST['yunalish'];
+    $first_name = $_POST['first_name'];
+    $last_name  = $_POST['last_name'];
+    $age        = $_POST['age'];
+    $major      = $_POST['major'];
 
-    $barcha_talabalar[$talaba_index]['ism'] = $ism;
-    $barcha_talabalar[$talaba_index]['familya'] = $familya;
-    $barcha_talabalar[$talaba_index]['yosh'] = $yosh;
-    $barcha_talabalar[$talaba_index]['yunalish'] = $yunalish;
+    // Update the student details
+    $all_students[$student_index]['first_name'] = $first_name;
+    $all_students[$student_index]['last_name']  = $last_name;
+    $all_students[$student_index]['age']        = $age;
+    $all_students[$student_index]['major']      = $major;
 
-    if (file_put_contents('student.json', json_encode($barcha_talabalar))) {
-        header("Location: ./edit.php?id=$talaba_id");
+    // Save changes to JSON
+    if (file_put_contents('student.json', json_encode($all_students))) {
+        header("Location: ./edit.php?id=$student_id");
         exit;
     } else {
-        echo "<p style='color: red'> Talabani tahrirlashda xatolik! </p>";
+        echo "<p style='color: red'> Error editing student! </p>";
         exit;
     }
 }

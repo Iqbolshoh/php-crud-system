@@ -1,10 +1,11 @@
-<a href="./add.php">Talaba qo'shish</a>
+<a href="./add.php">Add Student</a>
 
 <?php
+// Load existing students
 if (file_exists('student.json')) {
-    $barcha_talabalar = json_decode(file_get_contents('student.json'), true) ?? [];
+    $all_students = json_decode(file_get_contents('student.json'), true) ?? [];
 } else {
-    $barcha_talabalar = [];
+    $all_students = [];
 }
 ?>
 
@@ -24,38 +25,38 @@ if (file_exists('student.json')) {
 <table>
     <tr>
         <th>
-            №
+            #
         </th>
         <th>
-            Ism
+            First Name
         </th>
         <th>
-            Familya
+            Last Name
         </th>
         <th>
-            Yosh
+            Age
         </th>
         <th>
-            Yo'nalish
+            Major
         </th>
         <th>
-            Amallar
+            Actions
         </th>
     </tr>
 
-    <?php foreach ($barcha_talabalar as $i => $talaba) : ?>
+    <?php foreach ($all_students as $i => $student) : ?>
         <tr>
             <td><?= $i + 1 ?></td>
-            <td><?= $talaba['ism'] ?></td>
-            <td><?= $talaba['familya'] ?></td>
-            <td><?= $talaba['yosh'] ?></td>
-            <td><?= $talaba['yunalish'] ?></td>
+            <td><?= $student['first_name'] ?></td>
+            <td><?= $student['last_name'] ?></td>
+            <td><?= $student['age'] ?></td>
+            <td><?= $student['major'] ?></td>
             <td>
-                <a href="./edit.php?id=<?= $talaba['id'] ?>">
+                <a href="./edit.php?id=<?= $student['id'] ?>">
                     <button>Edit</button>
                 </a>
                 <form action="./delete.php" method="POST" style="display:inline;">
-                    <input type="hidden" name="id" value="<?= $talaba['id'] ?>">
+                    <input type="hidden" name="id" value="<?= $student['id'] ?>">
                     <button type="submit">Delete</button>
                 </form>
             </td>

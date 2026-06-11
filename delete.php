@@ -1,30 +1,34 @@
 <?php
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $talaba_id = $_POST['id'] ?? null;
+    $student_id = $_POST['id'] ?? null;
 
+    // Load existing students
     if (file_exists('student.json')) {
-        $barcha_talabalar = json_decode(file_get_contents('student.json'), true) ?? [];
+        $all_students = json_decode(file_get_contents('student.json'), true) ?? [];
     } else {
-        $barcha_talabalar = [];
+        $all_students = [];
     }
 
-    $hozirgiTalaba = null;
+    $current_student = null;
 
-    foreach ($barcha_talabalar as $i => $talaba) {
-        if ($talaba_id == $talaba['id']) {
-            unset($barcha_talabalar[$i]);
+    // Find and remove the student
+    foreach ($all_students as $i => $student) {
+        if ($student_id == $student['id']) {
+            unset($all_students[$i]);
             break;
         }
     }
 
-    $barcha_talabalar = array_values($barcha_talabalar);
+    // Re-index the array
+    $all_students = array_values($all_students);
 
-    if (file_put_contents('student.json', json_encode($barcha_talabalar))) {
+    // Save changes to JSON
+    if (file_put_contents('student.json', json_encode($all_students))) {
         header("Location: ./");
         exit;
     } else {
-        echo "<p style='color: red'> O'chirishda xatolik! </p>";
+        echo "<p style='color: red'> Error deleting student! </p>";
         exit;
     }
 }
