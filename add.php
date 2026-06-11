@@ -20,7 +20,7 @@
     </form>
 <?php endif;
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($_POST['ism'])) {
         echo "<p style='color: red'> Ism maydonini kiriting! ";

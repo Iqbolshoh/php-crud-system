@@ -51,7 +51,9 @@ if (file_exists('student.json')) {
             <td><?= $talaba['yosh'] ?></td>
             <td><?= $talaba['yunalish'] ?></td>
             <td>
-                <button>Edit</button>
+                <a href="./edit.php?id=<?= $talaba['id'] ?>">
+                    <button>Edit</button>
+                </a>
                 <button>Delete</button>
             </td>
         </tr>
