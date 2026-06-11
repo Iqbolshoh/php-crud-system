@@ -23,22 +23,22 @@
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($_POST['ism'])) {
-        echo "<p style='color: red'> Ism maydonini kiriting! ";
+        echo "<p style='color: red'> Ism maydonini kiriting! </p>";
         exit;
     }
 
     if (empty($_POST['familya'])) {
-        echo "<p style='color: red'> Familya maydonini kiriting! ";
+        echo "<p style='color: red'> Familya maydonini kiriting! </p>";
         exit;
     }
 
     if (empty($_POST['yosh'])) {
-        echo "<p style='color: red'> Yosh maydonini kiriting! ";
+        echo "<p style='color: red'> Yosh maydonini kiriting! </p>";
         exit;
     }
 
     if (empty($_POST['yunalish'])) {
-        echo "<p style='color: red'> Yunalish maydonini kiriting! ";
+        echo "<p style='color: red'> Yunalish maydonini kiriting! </p>";
         exit;
     }
 
@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header("Location: ./add.php?success=1");
         exit;
     } else {
-        echo "<p style='color: red'> Talabani saqlashda xatolik! ";
+        echo "<p style='color: red'> Talabani saqlashda xatolik! ! </p>";
         exit;
     }
 }
