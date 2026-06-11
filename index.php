@@ -54,7 +54,10 @@ if (file_exists('student.json')) {
                 <a href="./edit.php?id=<?= $talaba['id'] ?>">
                     <button>Edit</button>
                 </a>
-                <button>Delete</button>
+                <form action="./delete.php" method="POST" style="display:inline;">
+                    <input type="hidden" name="id" value="<?= $talaba['id'] ?>">
+                    <button type="submit">Delete</button>
+                </form>
             </td>
         </tr>
     <?php endforeach ?>

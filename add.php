@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header("Location: ./add.php?success=1");
         exit;
     } else {
-        echo "<p style='color: red'> Talabani saqlashda xatolik! ! </p>";
+        echo "<p style='color: red'> Talabani saqlashda xatolik! </p>";
         exit;
     }
 }
