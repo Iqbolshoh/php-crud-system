@@ -1,3 +1,4 @@
+<title>Students | PHP CRUD System</title>
 <a href="./add.php">Add Student</a>
 
 <?php
