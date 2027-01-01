@@ -1,3 +1,4 @@
+<title>Edit Student | PHP CRUD System</title>
 <a href="./">Home</a>
 
 <?php

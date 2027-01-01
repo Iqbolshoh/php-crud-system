@@ -1,3 +1,4 @@
+<title>Add Student | PHP CRUD System</title>
 <a href="./">Home</a>
 
 <?php if (isset($_GET['success']) && $_GET['success'] == 1) : ?>
