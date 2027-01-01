@@ -1,76 +1,46 @@
-<title>Add Student | PHP CRUD System</title>
+<?php
+require __DIR__ . '/functions.php';
+
+$values = ['first_name' => '', 'last_name' => '', 'age' => '', 'major' => ''];
+$errors = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    [$values, $errors] = validate_student($_POST);
+
+    if (!$errors) {
+        $all_students   = load_students();
+        $all_students[] = ['id' => uniqid()] + $values;
+
+        if (save_students($all_students)) {
+            header('Location: ./add.php?success=1');
+            exit;
+        }
+
+        $errors[] = 'Error saving student!';
+    }
+}
+
+page_header('Add Student');
+?>
 <a href="./">Home</a>
 
-<?php if (isset($_GET['success']) && $_GET['success'] == 1) : ?>
+<?php if (isset($_GET['success']) && $_GET['success'] == 1 && $_SERVER['REQUEST_METHOD'] !== 'POST') : ?>
     <p style='color: green'> Student saved successfully! </p>
     <a href="./add.php">
         <button>Add new student</button>
     </a>
 <?php else : ?>
-    <form action="" method="post">
-        <input type="text" name="first_name" placeholder="First Name">
-        <input type="text" name="last_name" placeholder="Last Name">
-        <input type="text" name="age" placeholder="Age">
+    <?php foreach ($errors as $error) : ?>
+        <p style='color: red'> <?= e($error) ?> </p>
+    <?php endforeach ?>
+    <form action="./add.php" method="post">
+        <input type="text" name="first_name" placeholder="First Name" value="<?= e($values['first_name']) ?>">
+        <input type="text" name="last_name" placeholder="Last Name" value="<?= e($values['last_name']) ?>">
+        <input type="text" name="age" inputmode="numeric" placeholder="Age" value="<?= e($values['age']) ?>">
         <select name="major">
-            <option value="" disabled selected>--Select--</option>
-            <option value="IT">Information Technology</option>
-            <option value="SE">Software Engineering</option>
-            <option value="AI">Artificial Intelligence</option>
+            <?php major_options($values['major']) ?>
         </select>
         <button type="submit">Add</button>
     </form>
-<?php endif;
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    // Validate inputs
-    if (empty($_POST['first_name'])) {
-        echo "<p style='color: red'> Please enter a first name! </p>";
-        exit;
-    }
-
-    if (empty($_POST['last_name'])) {
-        echo "<p style='color: red'> Please enter a last name! </p>";
-        exit;
-    }
-
-    if (empty($_POST['age'])) {
-        echo "<p style='color: red'> Please enter an age! </p>";
-        exit;
-    }
-
-    if (empty($_POST['major'])) {
-        echo "<p style='color: red'> Please select a major! </p>";
-        exit;
-    }
-
-    $first_name = $_POST['first_name'];
-    $last_name  = $_POST['last_name'];
-    $age        = $_POST['age'];
-    $major      = $_POST['major'];
-
-    // Load existing students
-    if (file_exists('student.json')) {
-        $all_students = json_decode(file_get_contents('student.json'), true) ?? [];
-    } else {
-        $all_students = [];
-    }
-
-    // Append new student
-    $all_students[] = [
-        'id'         => uniqid(),
-        'first_name' => $first_name,
-        'last_name'  => $last_name,
-        'age'        => $age,
-        'major'      => $major,
-    ];
-
-    // Save to JSON
-    if (file_put_contents('student.json', json_encode($all_students))) {
-        header("Location: ./add.php?success=1");
-        exit;
-    } else {
-        echo "<p style='color: red'> Error saving student! </p>";
-        exit;
-    }
-}
+<?php endif ?>
+<?php page_footer(); ?>

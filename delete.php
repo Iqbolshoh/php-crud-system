@@ -1,34 +1,24 @@
 <?php
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+require __DIR__ . '/functions.php';
 
-    $student_id = $_POST['id'] ?? null;
+// Deleting only works through the form's POST request.
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: ./');
+    exit;
+}
 
-    // Load existing students
-    if (file_exists('student.json')) {
-        $all_students = json_decode(file_get_contents('student.json'), true) ?? [];
-    } else {
-        $all_students = [];
-    }
+$all_students  = load_students();
+$student_index = find_student_index($all_students, $_POST['id'] ?? '');
 
-    $current_student = null;
+if ($student_index !== null) {
+    unset($all_students[$student_index]);
 
-    // Find and remove the student
-    foreach ($all_students as $i => $student) {
-        if ($student_id == $student['id']) {
-            unset($all_students[$i]);
-            break;
-        }
-    }
-
-    // Re-index the array
-    $all_students = array_values($all_students);
-
-    // Save changes to JSON
-    if (file_put_contents('student.json', json_encode($all_students))) {
-        header("Location: ./");
-        exit;
-    } else {
+    if (!save_students($all_students)) {
+        http_response_code(500);
         echo "<p style='color: red'> Error deleting student! </p>";
         exit;
     }
 }
+
+header('Location: ./');
+exit;
