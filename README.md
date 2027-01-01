@@ -31,7 +31,10 @@ It is a learning project: four short PHP files that show the full CRUD cycle fro
 - ✏️ **Edit a student:** the form opens pre-filled, with the current major selected.
 - 🗑️ **Delete a student** with one button (sent as a POST request).
 - 🎓 **Three majors:** Information Technology (`IT`), Software Engineering (`SE`) and Artificial Intelligence (`AI`).
-- ⚠️ **Validation messages** for a missing first name, last name, age or major.
+- ⚠️ **Validation:** every field is required, names are trimmed (max 50 characters), the age must be a whole number from 1 to 120 and the major must be one of the three. All errors show at once above the form, and what you typed stays in the fields.
+- ✅ **Success messages** after adding or updating a student.
+- 🛡️ **Safe output:** every value is HTML-escaped, so a name like `<script>` is shown as text, not run.
+- 🔒 **Safe writes:** the file is written with an exclusive lock, and a damaged `student.json` never crashes the list.
 - 🆔 **Unique IDs** for every record, generated with `uniqid()`.
 - 💾 **JSON file storage** in `student.json`: no database, no extensions, no Composer.
 
@@ -51,15 +54,15 @@ It is a learning project: four short PHP files that show the full CRUD cycle fro
 
 ### ✏️ Editing a student
 
-| Pre-filled edit form | Unknown student ID |
-| :---: | :---: |
-| ![Edit form](./screenshots/06-edit-form.webp) | ![Student not found](./screenshots/07-edit-not-found.webp) |
+| Pre-filled edit form | Updated | Unknown student ID (404) |
+| :---: | :---: | :---: |
+| ![Edit form](./screenshots/06-edit-form.webp) | ![Student updated](./screenshots/08-edit-success.webp) | ![Student not found](./screenshots/07-edit-not-found.webp) |
 
 ### 📱 Mobile (390 px)
 
-| Student list | Add form |
-| :---: | :---: |
-| <img src="./screenshots/01-students-list-mobile.webp" alt="Mobile student list" width="240"> | <img src="./screenshots/02-add-form-mobile.webp" alt="Mobile add form" width="240"> |
+| Student list | Add form | Validation errors | Updated |
+| :---: | :---: | :---: | :---: |
+| <img src="./screenshots/01-students-list-mobile.webp" alt="Mobile student list" width="200"> | <img src="./screenshots/02-add-form-mobile.webp" alt="Mobile add form" width="200"> | <img src="./screenshots/03-add-validation-error-mobile.webp" alt="Mobile validation errors" width="200"> | <img src="./screenshots/08-edit-success-mobile.webp" alt="Mobile student updated" width="200"> |
 
 ## 🧭 How to Use
 
@@ -104,7 +107,7 @@ All records live in `student.json` as one JSON array:
 | --- | --- |
 | `id` | unique ID from `uniqid()` |
 | `first_name`, `last_name` | the student's name |
-| `age` | the student's age |
+| `age` | the student's age (1–120) |
 | `major` | `IT`, `SE` or `AI` |
 
 🧹 To start with an empty list, replace the file's content with `[]`.
@@ -113,6 +116,7 @@ All records live in `student.json` as one JSON array:
 
 ```
 php-crud-system/
+├── functions.php  # Shared helpers: load/save JSON, validation, HTML escaping, page layout
 ├── index.php      # Read: the student table with Edit and Delete buttons
 ├── add.php        # Create: the add form, validation and saving
 ├── edit.php       # Update: the pre-filled edit form and saving
